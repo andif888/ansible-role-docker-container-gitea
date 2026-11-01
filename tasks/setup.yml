@@ -20,6 +20,15 @@
     internal: "{{ docker_network_gitea_internal | default(false) }}"
     state: present
 
+- name: docker_image pull {{ docker_image_gitearunner_name }}
+  community.docker.docker_image:
+    name: '{{ docker_image_gitearunner_name }}'
+    source: pull
+    # Select platform for pulling. If not specified, will pull whatever docker prefers.
+    pull:
+      platform: amd64
+  when: 
+    - docker_image_gitearunner_pull
 
 - name: docker_container {{ docker_container_gitea_name }}
   community.docker.docker_container:
@@ -50,3 +59,33 @@
     pull: "{{ docker_container_gitea_pull | default(false) }}"
     networks: "{{ docker_container_gitea_networks }}"
     published_ports: "{{ docker_container_gitea_ports | default(omit) }}"
+
+- name: docker_container {{ docker_container_gitearunner_name }}
+  community.docker.docker_container:
+    name: "{{ docker_container_gitearunner_name }}"
+    comparisons: "{{ docker_container_gitearunner_comparisons }}"
+    image: "{{ docker_container_gitearunner_image }}"
+    state: "{{ docker_container_gitearunner_state | default('started') }}"
+    recreate: "{{ docker_container_gitearunner_recreate | default(false) }}"
+    restart: "{{ docker_container_gitearunner_restart | default(false) }}"
+    restart_policy: "{{ docker_container_gitearunner_restart_policy | default('always') }}"
+    container_default_behavior: no_defaults
+    auto_remove: "{{ docker_container_gitearunner_auto_remove | default(false) }}"
+    detach: "{{ docker_container_gitearunner_detach | default(true) }}"
+    init: "{{ docker_container_gitearunner_init | default(false) }}"
+    interactive: "{{ docker_container_gitearunner_interactive | default(false) }}"
+    keep_volumes: "{{ docker_container_gitearunner_keep_volumes | default(true) }}"
+    memory: "{{ docker_container_gitearunner_memory | default('0') }}"
+    paused: "{{ docker_container_gitearunner_paused | default(false) }}"
+    privileged: "{{ docker_container_gitearunner_privileged | default(false) }}"
+    read_only: "{{ docker_container_gitearunner_read_only | default(false) }}"
+    tty: "{{ docker_container_gitearunner_tty | default(false) }}"
+    env_file: "{{ docker_container_gitearunner_env_file | default(omit) }}"
+    env: "{{ docker_container_gitearunner_env | default(omit) }}"
+    volumes: "{{ docker_container_gitearunner_volumes | default(omit) }}"
+    labels: "{{ docker_container_gitearunner_labels | default(omit) }}"
+    networks_cli_compatible: "{{ docker_container_gitearunner_networks_cli_compatible | default(true) }}"
+    network_mode: "{{ docker_network_gitearunner_name }}"
+    pull: "{{ docker_container_gitearunner_pull | default(false) }}"
+    networks: "{{ docker_container_gitearunner_networks }}"
+    published_ports: "{{ docker_container_gitearunner_ports | default(omit) }}"

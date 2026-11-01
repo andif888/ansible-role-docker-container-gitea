@@ -188,3 +188,114 @@ docker_container_gitea_restic_retention:
 # Tag for the `restic backup` command
 # @end
 docker_container_gitea_restic_tag: "{{ docker_container_gitea_name }}"
+
+
+# ------------
+# Docker image
+# ------------
+
+# @var docker_image_gitearunner_name:description: Repository path and tag for the container image.
+docker_image_gitearunner_name: "docker.io/gitea/runner:5"
+
+# @var docker_image_gitearunner_pull:description: Indicate to always pull the docker image.
+docker_image_gitearunner_pull: false
+
+# ----------------
+# Docker container
+# ----------------
+
+# @var docker_container_gitearunner_name:description: Name for the container
+docker_container_gitearunner_name: "gitearunner"
+
+# @var docker_container_gitearunner_image:description: >
+# Repository path and tag used to create the container. 
+# If an image is not found or pull is true, the image will be pulled from the registry. 
+# If no tag is included, latest will be used.
+# @end
+docker_container_gitearunner_image: "{{ docker_image_gitearunner_name }}"
+
+# @var docker_container_gitearunner_volume_dir:description: >
+# Volume mount host directory, where Treafik config files are stored.
+# @end
+docker_container_gitearunner_volume_dir: "{{ docker_container__base__volume_dir }}/{{ docker_container_gitea_name }}"
+
+# @var docker_container_gitearunner_env:description: >
+# Dictionery of key,value pairs for docker 
+# environment variables to configure drone runner.
+# @end
+docker_container_gitearunner_env:
+  GITEA_INSTANCE_URL: "http://{{ docker_container_gitea_name }}:3000"
+  GITEA_RUNNER_REGISTRATION_TOKEN: "123456"
+  GITEA_RUNNER_NAME: "{{ docker_container_gitearunner_name }}"
+
+# @var docker_container_gitearunner_volumes:description: >
+# List of volumes to mount within the container.
+# @end
+docker_container_gitearunner_volumes:
+  - "{{ docker_container_gitearunner_volume_dir }}/runner-data:/data"
+  - "/var/run/docker.sock:/var/run/docker.sock"
+
+# @var docker_container_gitearunner_labels:description: >
+# Dictionary of key value pairs for container labels. 
+# 
+# Example:
+#
+# ```yaml
+# 
+# docker_container_gitearunner_labels:
+#
+#   traefik.enable: "true"
+# 
+# ```
+# 
+# @end
+docker_container_gitearunner_labels: {}
+
+# @var docker_container_gitearunner_networks:description: >
+# List of networks the container belongs to.
+# @end
+docker_container_gitearunner_networks:
+  - name: "{{ docker_network_gitea_name }}"
+    links:
+      - "{{ docker_container_gitea_name }}:gitea"
+
+
+# @var docker_container_gitearunner_comparisons:description: >
+# Allows to specify how properties of existing containers are compared with module options 
+# to decide whether the container should be recreated / updated or not.
+# @end
+docker_container_gitearunner_comparisons:
+  image: strict
+  env: strict
+  volumes: strict
+
+# docker_container_gitearunner_auto_remove: no 
+# docker_container_gitearunner_detach: yes 
+# docker_container_gitearunner_env_file: "{{ docker_container_gitea_volume_dir }}/.env"
+# docker_container_gitearunner_init: no 
+# docker_container_gitearunner_interactive: no 
+# docker_container_gitearunner_keep_volumes: yes
+# docker_container_gitearunner_memory: "0"
+# docker_container_gitearunner_paused: no 
+# docker_container_gitearunner_privileged: no 
+# docker_container_gitearunner_pull: no
+# docker_container_gitearunner_read_only: no 
+# docker_container_gitearunner_recreate: no
+# docker_container_gitearunner_restart: no
+# docker_container_gitearunner_restart_policy: always 
+# docker_container_gitearunner_state: started
+# docker_container_gitearunner_tty: no 
+# docker_container_gitearunner_networks_cli_compatible: yes 
+
+# --------------
+# Docker network
+# --------------
+
+# @var docker_network_gitearunner_name:description: >
+# Name of the docker network created for gitea runner.
+# @end
+docker_network_gitearunner_name: "{{ docker_container_gitea_name }}_backend"
+# docker_network_gitearunner_driver: bridge
+# docker_network_gitearunner_attachable: yes
+# docker_network_gitearunner_enable_ipv6: no
+# docker_network_gitearunner_internal: no

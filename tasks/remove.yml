@@ -1,4 +1,11 @@
 ---
+- name: remove_docker_container {{ docker_container_gitearunner_name }}
+  community.docker.docker_container: 
+    name: "{{ docker_container_gitearunner_name }}"    
+    container_default_behavior: no_defaults
+    keep_volumes: "{{ docker_container_gitearunner_keep_volumes | default(true) }}"
+    state: absent
+
 - name: remove_docker_container {{ docker_container_gitea_name }}
   community.docker.docker_container: 
     name: "{{ docker_container_gitea_name }}"    
