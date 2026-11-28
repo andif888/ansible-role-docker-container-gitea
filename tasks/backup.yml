@@ -4,6 +4,13 @@
     name: "{{ docker_container_gitea_name }}"
   register: docker_container_info_result
 
+- name: Require backup container {{ docker_container_gitea_name }}
+  ansible.builtin.assert:
+    that:
+      - docker_container_info_result.exists
+    fail_msg: "Cannot back up Gitea: expected container '{{ docker_container_gitea_name }}' does not exist."
+    quiet: true
+
 # - debug:
 #     var: docker_container_info_result
 
