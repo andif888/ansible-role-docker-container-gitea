@@ -1,6 +1,9 @@
 ---
 # defaults file for ansible-role-docker-container-gitea
 
+docker_container_gitearunner_configuration_template_file: "templates/config.yaml.j2"
+
+
 # ------------
 # Docker image
 # ------------

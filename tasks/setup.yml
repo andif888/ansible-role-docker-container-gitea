@@ -1,6 +1,21 @@
 ---
 # tasks file for ansible-role-docker-container-gitea
 
+
+- name: docker_container - {{ docker_container_gitea_volume_dir }}
+  ansible.builtin.file:
+    path: "{{ docker_container_gitea_volume_dir }}/{{ item }}"
+    state: directory
+  loop:
+    - "runner-data"
+
+- name: docker_container - {{ docker_container_authelia_volume_dir }} configuration.template.yml.j2
+  template:
+    src: "{{ docker_container_gitearunner_configuration_template_file }}"
+    dest: "{{ docker_container_gitea_volume_dir }}/runner-data/config.yaml"
+
+
+
 - name: docker_image pull {{ docker_image_gitea_name }}
   community.docker.docker_image:
     name: '{{ docker_image_gitea_name }}'
